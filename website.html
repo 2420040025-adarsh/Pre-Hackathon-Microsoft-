@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ClearDocs ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Inter","Segoe UI",Tahoma,sans-serif;
+  line-height:1.6;
+  color:#333;
+  background: repeating-linear-gradient(
+    45deg,
+    #f3f4f6,
+    #f3f4f6 20px,
+    #e9ecef 20px,
+    #e9ecef 40px
+  );
+  overflow-x:hidden;
+}
+/* HEADER */
+header {
+  height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: linear-gradient(135deg,#e0f7f4,#b2ebf2);
+  color:#073642;
+  padding:0 20px;
+  clip-path: ellipse(120% 100% at 50% 0%);
+}
+header h1{
+  font-size:3rem;
+  margin-bottom:15px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+header p{font-size:1.2rem;max-width:650px;margin:0 auto 30px;color:#084c4f;}
+header button{
+  padding:14px 32px;
+  font-size:1rem;
+  border:none;
+  border-radius:8px;
+  background:#073642;
+  color:#fff;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+header button:hover{background:#0a5055;transform:translateY(-2px);}
+
+/* FEATURES */
+section.features{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:60px 10px;
+}
+.feature-card{
+  flex:1 1 280px;
+  background:#fff;
+  padding:35px;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:0.4s;
+  text-align:center;
+}
+.feature-card:hover{transform:translateY(-8px);}
+.feature-card h3{margin-bottom:15px;color:#073642;}
+.feature-card p{font-size:1em;color:#444;}
+
+/* ANALYZER */
+section.analyzer{
+  padding:60px 10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:35px;
+}
+.left-panel,.right-panel{
+  flex:1;
+  min-width:320px;
+  background:#fff;
+  border-radius:15px;
+  padding:30px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+.upload-zone{
+  border:2px dashed #0a5055;
+  border-radius:12px;
+  padding:35px;
+  text-align:center;
+  background:#f0fdfd;
+  cursor:pointer;
+  transition:0.3s;
+}
+.upload-zone.dragover{background:#c6f7f4;border-color:#073642;}
+.file-list{margin-top:15px;font-size:0.95em;max-height:220px;overflow-y:auto;}
+.file-list li{display:flex;justify-content:space-between;align-items:center;padding:8px;}
+button{
+  margin:6px 0;
+  padding:12px 25px;
+  border:none;
+  border-radius:6px;
+  background:#073642;
+  color:#fff;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+button:hover{background:#0a5055;transform:translateY(-2px);}
+.issues{
+  padding:20px;
+  background:#fafafa;
+  border-radius:12px;
+  max-height:500px;
+  overflow-y:auto;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.issues li::before{content:"⚠️ ";margin-right:5px;}
+.counter,.billing{font-weight:600;margin-top:15px;text-align:center;font-size:1.1em;}
+.billing{color:#073642;}
+
+/* HOW IT WORKS */
+section.how{
+  padding:60px 10px;
+  text-align:center;
+}
+.how-step{margin-bottom:35px;}
+.how-step h3{margin-bottom:12px;color:#073642;}
+.how-step p{max-width:650px;margin:0 auto;color:#444;}
+
+/* PURCHASE */
+section.purchase select{padding:10px 15px;border-radius:6px;margin:15px 0;width:100%;}
+
+/* FOOTER */
+footer{
+  padding:35px 10px;
+  text-align:center;
+  background:#073642;
+  color:#fff;
+  font-size:0.95em;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<h1>✨ ClearDocs</h1>
+<p>Clarity for Every Document</p>
+<button onclick="document.querySelector('#analyzer').scrollIntoView({behavior:'smooth'})">Get Started</button>
+</header>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-card">
+    <h3>AI Conflict Detection</h3>
+    <p>Scans multiple documents automatically for contradictions with clear explanations.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Auto Reports</h3>
+    <p>Generates downloadable reports in TXT or PDF formats with detailed summaries.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Usage & Billing</h3>
+    <p>Tracks number of docs analyzed and reports generated. Live billing in ₹.</p>
+  </div>
+  <div class="feature-card">
+    <h3>PDF Maker</h3>
+    <p>Merge multiple documents into a single PDF with one click.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Text Summarizer</h3>
+    <p>Automatically summarizes your documents to key points.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Keyword Extractor</h3>
+    <p>Highlights important words and phrases in your documents.</p>
+  </div>
+</section>
+
+<!-- ANALYZER -->
+<section class="analyzer" id="analyzer">
+<div class="left-panel">
+<h2>Upload / Sample Docs</h2>
+<div id="uploadZone" class="upload-zone">Drag & Drop files here or click to select</div>
+<input type="file" id="fileInput" multiple style="display:none">
+<ul id="fileList" class="file-list">No files uploaded yet.</ul>
+<button onclick="analyzeDocs()">Analyze</button>
+<button id="downloadBtn" style="display:none;" onclick="downloadReport()">Download TXT</button>
+<button id="pdfBtn" style="display:none;" onclick="downloadPDF()">Download PDF</button>
+<button onclick="loadSampleDocs()">Load Sample Docs</button>
+<button onclick="uploadedFiles=[]; displayFileList();">Clear All Files</button>
+<div style="margin-top:15px;">
+  <label><input type="checkbox" id="checkDeadline" checked> Detect Deadlines</label><br>
+  <label><input type="checkbox" id="checkNotice" checked> Detect Notice Period</label><br>
+  <label><input type="checkbox" id="checkAttendance" checked> Detect Attendance</label><br>
+</div>
+</div>
+
+<div class="right-panel">
+<h2>AI Highlights & Reports</h2>
+<ul id="results" class="issues">No issues yet.</ul>
+
+<div style="margin-top:15px;">
+  <button onclick="summarizeDocs()">Summarize Docs</button>
+  <button onclick="extractKeywords()">Extract Keywords</button>
+  <button onclick="mergeToPDF()">Merge to PDF</button>
+</div>
+
+<div class="counter" id="counter">Docs checked: 0 | Reports generated: 0</div>
+<div class="billing">
+  Total Bill: ₹<span id="purchaseTotalAmount">0.00</span>
+  <button onclick="copyText('purchaseTotalAmount')" style="margin-left:10px;padding:3px 8px;font-size:0.85em;">Copy Amount</button>
+</div>
+<p style="font-size:0.9em; text-align:center; color:#666;">💰 ₹1 per document | ₹2 per report</p>
+</div>
+</section>
+
+<!-- PURCHASE -->
+<section class="purchase">
+<h2>Purchase ClearDocs Credits</h2>
+<p>Pay securely for documents analyzed and reports generated.</p>
+
+<div style="max-width:500px;margin:30px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+  <h3>Billing Summary</h3>
+  <p id="purchaseDocs">Documents Checked: 0</p>
+  <p id="purchaseReports">Reports Generated: 0</p>
+  <p>
+    Total Bill: ₹<span id="purchaseTotalAmountPurchase">0.00</span>
+    <button onclick="copyText('purchaseTotalAmountPurchase')" style="margin-left:10px;padding:3px 8px;font-size:0.85em;">Copy Amount</button>
+  </p>
+
+  <h3>Select Payment Method</h3>
+  <select id="paymentMethod" onchange="toggleQR(this.value)">
+    <option value="card">Credit/Debit Card</option>
+    <option value="upi">UPI / QR Pay</option>
+    <option value="netbanking">Net Banking</option>
+  </select>
+
+  <div id="qrSection" style="display:none
